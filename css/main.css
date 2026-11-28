@@ -560,7 +560,7 @@ body::-webkit-scrollbar {
     background-image: 
         radial-gradient(ellipse at 100% 30%, rgba(135, 138, 104, 0.4) 10%, rgba(97, 138, 76, 0) 40%),
         radial-gradient(ellipse at 0% 70%, rgba(138, 104, 104, 0.4) 10%, rgba(138,114,76,0) 40%),
-        linear-gradient(to bottom, var(--background-blue), var(--background-gray)),
+        linear-gradient(to bottom, var(--background-blue), var(--background-darkest)),
         linear-gradient(135deg, #670d10, #092756);
 }
 
@@ -700,6 +700,36 @@ body::-webkit-scrollbar {
     box-shadow: rgb(46, 44, 46) 0px 0px 20px;
 
     animation: bob 5000ms ease-in-out infinite;
+
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-family: 'Oxygen';
+    grid-template-columns: 30% 70%;
+    grid-template-rows: 100%;
+}
+
+#card div {
+    width: 100%;
+    height: 100%;
+}
+
+#card .gray {
+    color: white;
+    opacity: 0.5;
+}
+
+#card #left {
+    display: grid;
+    grid-template-rows: 75% 25%;
+    padding: 10%;
+}
+
+#card #image {
+    background: url('../assets/avatar.png');
+    background-position: center;
+    background-size: cover;
 }
 
 @keyframes bob {
