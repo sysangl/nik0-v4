@@ -321,6 +321,44 @@ $(async function () {
     
     }
 
+    var cardLeaveTimeout;
+    $('#card').on('mousemove', function(e) {
+        var pos = [e.offsetX,e.offsetY];
+        e.preventDefault();
+        var $card = $(this)
+        // math for mouse position
+        var l = pos[0];
+        var t = pos[1];
+        var h = $card.height();
+        var w = $card.width();
+        var px = Math.abs(Math.floor(100 / w * l)-100);
+        var py = Math.abs(Math.floor(100 / h * t)-100);
+        var pa = (50-px)+(50-py);
+        // math for gradient / background positions
+        var lp = (80+(px - 50)/1.5);
+        var tp = (80+(py - 50)/1.5);
+        var px_spark = (50+(px - 50)/7);
+        var py_spark = (50+(py - 50)/7);
+        var p_opc = 20+(Math.abs(pa)*1.5);
+        var ty = ((tp - 50)/2) * -1;
+        var tx = ((lp - 50)/1.5) * .5;
+        // css to apply for active card
+        var grad_pos = `background-position: ${lp}% ${tp}%;`
+        var sprk_pos = `background-position: ${px_spark}% ${py_spark}%;`
+        var opc = `opacity: ${p_opc/100};`
+        var tf = `transform: rotateX(${ty}deg) rotateY(${tx}deg); transition: none;`
+        $card.attr('style', tf)
+        $('#card .specular').attr('style', grad_pos);
+        $('#card .mask').attr('style', sprk_pos);
+        
+    })
+    $('#card').on('mouseout', function(e) {
+        $(this).removeAttr('style')
+        // cardLeaveTimeout = setTimeout(function() {
+            
+        // })
+    })
+
     await loadSlim(tsParticles);
     await loadMeteorsPreset(tsParticles);
 
