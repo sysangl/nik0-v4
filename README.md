@@ -6,8 +6,10 @@ I have probably rewritten this thing a hundred times...
 
 ![alt text](./assets/screenshot.png)
 
-This website is just a place where I will keep lore of my OC and their universe. I will have it link to other places such as github as well. 
+This website is just a place where I will keep lore of my OC and their universe. I've never been happy with how my sites have looked, so I always end up rewriting them every 6 months. I am a bit overdue for this rewrite ;-;
 
+
+Made with HTML, CSS and JS using tsParticles and jQuery.
 It is currently hosted using Cloudflare Pages at https://nik0.pages.dev/
 
 
@@ -20,4 +22,4 @@ A lot of different things can be clicked on.
 
 
 # Notes
-A lot of text and images are filled with placeholders, I am mainly focusing on the technical work for now. 
+Some text and images are filled with placeholders, I am mainly focusing on the technical work for now. 
