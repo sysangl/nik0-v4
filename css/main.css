@@ -692,7 +692,23 @@ body::-webkit-scrollbar {
 #card {
     width: 50%;
     aspect-ratio: 1.618;
-    background:  rgb(20, 20, 20);
+    --ring-colour: rgba(0, 210, 165, 0.042);
+    background:  
+        repeating-radial-gradient(
+            circle at 20% 40%,
+            transparent,
+            transparent 6%,
+            var(--ring-colour) 6%,
+            var(--ring-colour) 6.5%
+        ),
+        repeating-radial-gradient(
+            circle at 50% 80%,
+            transparent,
+            transparent 6%,
+            var(--ring-colour) 6%,
+            var(--ring-colour) 6.5%
+        ),
+        rgb(24,24,24);
     align-self: center;
     justify-self: center;
     /* border: 4px solid rgb(30, 150, 134); */
@@ -704,10 +720,11 @@ body::-webkit-scrollbar {
     display: grid;
     align-content: center;
     justify-content: center;
-    font-size: 3rem;
-    font-family: 'Oxygen';
+    /* font-size: 3rem; */
+    font-family: 'Iosevka Charon Mono';
     grid-template-columns: 30% 70%;
     grid-template-rows: 100%;
+    overflow: hidden;
 }
 
 #card div {
@@ -723,13 +740,57 @@ body::-webkit-scrollbar {
 #card #left {
     display: grid;
     grid-template-rows: 75% 25%;
-    padding: 10%;
+    padding: 1.5vw;
+    padding-right: 0;
+    text-align: center;
+    text-justify: center;
+    box-sizing: border-box;
+}
+
+#card #left #text {
+    font-size: 1.5vw;
+    padding: 0.75vw;
+    box-sizing: border-box;
 }
 
 #card #image {
     background: url('../assets/avatar.png');
     background-position: center;
     background-size: cover;
+    border-radius: 5px;
+}
+
+#card #right {
+    padding: 1.5vw;
+    box-sizing: border-box;
+    font-size: 2vw;
+}
+
+#card #right ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#card #stripes {
+    position: absolute;
+    bottom: 0;
+    height: 15%;
+    background: repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 5%,
+                    #ffffff 5%,
+                    #ffffff 10%
+                    /* transparent 10%,
+                    transparent 15%,
+                    #0033ff 15%,
+                    #0033ff 20% */
+                );
+                /* rgb(255, 240, 216); */
+    /* background-position: -5px; */
+    z-index: -1;
+
 }
 
 @keyframes bob {
