@@ -1,1 +1,17 @@
-Version ~~11~~ *4* of my personal website.
+# Version ~~13~~ *4* of my personal website.
+
+I have probably rewritten this thing a hundred times...
+
+---
+
+This website is just a place where I will keep lore of my OC and their universe. I will have it link to other places such as github as well. 
+
+It is currently hosted using Cloudflare Pages at https://nik0.pages.dev/
+
+
+# How to navigate
+The site is made up of different sections, scroll to go between them. (it is easier to use a mouse, since the way scrolling is processed is kinda annoying)
+
+A lot of different things can be clicked on.
+
+And maybe you'll find an easter egg :>
