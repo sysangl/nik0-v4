@@ -478,7 +478,7 @@ body::-webkit-scrollbar {
 
 #info-container > div > div:not(.image) {
     display: grid;
-    font-size: 1.1rem;
+    font-size: 1.5rem;
     column-gap: 10px;
     justify-content: center;
     align-content: center;
@@ -499,15 +499,15 @@ body::-webkit-scrollbar {
 }
 
 #info-container #top .image {
-    background-image: url('../assets/judgement.png');
+    background-image: url('../assets/uwu_cloud.jpg');
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-
+    border-radius: 10px;
 }
 
 #info-container #mid .image {
-    background-image: url('../assets/lovers.png');
+    background-image: url('../assets/logo_or_smth.png');
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -515,7 +515,7 @@ body::-webkit-scrollbar {
 }
 
 #info-container #bottom .image {
-    background-image: url('../assets/DSC_3449.JPG');
+    background-image: url('../assets/chicken-square.jpg');
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -523,7 +523,7 @@ body::-webkit-scrollbar {
 
 #info-container header {
     display: grid;
-    font-size: 2rem;
+    font-size: 2.4rem;
     align-self: center;
     word-wrap: none;
     grid-template-columns: max-content repeat(1, 1fr);
@@ -830,12 +830,28 @@ body::-webkit-scrollbar {
     padding: 1.5vw;
     box-sizing: border-box;
     font-size: 2vw;
+    position: relative;
 }
 
 #card #right ul {
     margin: 0;
     padding: 0;
     list-style: none;
+}
+
+#card #right #logo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30%;
+    aspect-ratio: 1;
+    background: url('../assets/judgement-logo.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* opacity: 0.1; */
+    mix-blend-mode:lighten;
+
 }
 
 #card #stripes {

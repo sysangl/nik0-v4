@@ -16,7 +16,7 @@ The site is made up of different sections, scroll to go between them. (it is eas
 
 A lot of different things can be clicked on.
 
-And maybe you'll find an easter egg :>
+~~And maybe you'll find an easter egg :>~~ (it doesn't exist yet)
 
 
 # Notes
