@@ -728,7 +728,14 @@ body::-webkit-scrollbar {
 
     user-select: none;
 
-    transition: transform 500ms ease;
+    --transition: transform 600ms 1000ms;
+    transition: var(--transition);
+
+    --rX: 0;
+    --rY: 0;
+    --bX: 50%;
+    --bY: 80%;
+    transform: rotateX(calc(var(--rX) * 1deg)) rotateY(calc(var(--rY) * 1deg));
 }
 
 #card:hover {

@@ -323,12 +323,10 @@ $(async function () {
 
     var cardLeaveTimeout;
     $('#card').on('mousemove', function(e) {
-        var pos = [e.offsetX,e.offsetY];
         e.preventDefault();
         var $card = $(this)
-        // math for mouse position
-        var l = pos[0];
-        var t = pos[1];
+        var l = e.offsetX
+        var t = e.offsetY
         var h = $card.height();
         var w = $card.width();
         var px = Math.abs(Math.floor(100 / w * l)-100);
@@ -337,26 +335,21 @@ $(async function () {
         // math for gradient / background positions
         var lp = (80+(px - 50)/1.5);
         var tp = (80+(py - 50)/1.5);
-        var px_spark = (50+(px - 50)/7);
-        var py_spark = (50+(py - 50)/7);
-        var p_opc = 20+(Math.abs(pa)*1.5);
-        var ty = ((tp - 50)/2) * -1;
-        var tx = ((lp - 50)/1.5) * .5;
-        // css to apply for active card
+        var tx = ((e.offsetX - (w/2)) / 3) / 3;
+        var ty = (-(e.offsetY - (h/2)) / 3) / 3;
         var grad_pos = `background-position: ${lp}% ${tp}%;`
-        var sprk_pos = `background-position: ${px_spark}% ${py_spark}%;`
-        var opc = `opacity: ${p_opc/100};`
-        var tf = `transform: rotateX(${ty}deg) rotateY(${tx}deg); transition: none;`
-        $card.attr('style', tf)
-        $('#card .specular').attr('style', grad_pos);
-        $('#card .mask').attr('style', sprk_pos);
+        this.style.setProperty('--rY', tx.toFixed(2));
+        this.style.setProperty('--rX', ty.toFixed(2));
+        this.style.setProperty('--transition','non')
+        $('#card .mask').attr('style', grad_pos);
         
     })
     $('#card').on('mouseout', function(e) {
-        $(this).removeAttr('style')
-        // cardLeaveTimeout = setTimeout(function() {
-            
-        // })
+        this.style.removeProperty('--transition')
+        this.style.setProperty('--rY', 0);
+        this.style.setProperty('--rX', 0);
+        this.style.setProperty('--bY', '80%');
+        this.style.setProperty('--bX', '50%');
     })
 
     await loadSlim(tsParticles);
