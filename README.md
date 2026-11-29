@@ -4,6 +4,8 @@ I have probably rewritten this thing a hundred times...
 
 ---
 
+![alt text](./assets/screenshot.png)
+
 This website is just a place where I will keep lore of my OC and their universe. I will have it link to other places such as github as well. 
 
 It is currently hosted using Cloudflare Pages at https://nik0.pages.dev/
@@ -15,3 +17,7 @@ The site is made up of different sections, scroll to go between them. (it is eas
 A lot of different things can be clicked on.
 
 And maybe you'll find an easter egg :>
+
+
+# Notes
+A lot of text and images are filled with placeholders, I am mainly focusing n the technical work for now. 
