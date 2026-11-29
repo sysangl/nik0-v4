@@ -20,4 +20,4 @@ A lot of different things can be clicked on.
 
 
 # Notes
-A lot of text and images are filled with placeholders, I am mainly focusing n the technical work for now. 
+A lot of text and images are filled with placeholders, I am mainly focusing on the technical work for now. 
