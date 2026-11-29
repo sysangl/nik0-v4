@@ -333,15 +333,17 @@ $(async function () {
         var py = Math.abs(Math.floor(100 / h * t)-100);
         var pa = (50-px)+(50-py);
         // math for gradient / background positions
-        var lp = (80+(px - 50)/1.5);
-        var tp = (80+(py - 50)/1.5);
-        var tx = ((e.offsetX - (w/2)) / 3) / 3;
-        var ty = (-(e.offsetY - (h/2)) / 3) / 3;
-        var grad_pos = `background-position: ${lp}% ${tp}%;`
+        var lp = (80+(px - 50)/1.5).toFixed(2);
+        var tp = (80+(py - 50)/1.5).toFixed(2);
+        var tx = (-(e.offsetX - (w/2)) / 3) / 3;
+        var ty = ((e.offsetY - (h/2)) / 3) / 3;
+        var mask_pos = `background-position: ${lp}% ${tp}%; transition: none;`
+        var spec_pos = `background-position: ${lp}% 0%; opacity: ${(20+(Math.abs(pa)*1.5))/100}; transition: none;`
         this.style.setProperty('--rY', tx.toFixed(2));
         this.style.setProperty('--rX', ty.toFixed(2));
-        this.style.setProperty('--transition','non')
-        $('#card .mask').attr('style', grad_pos);
+        this.style.setProperty('--transition','none')
+        $('#card .mask').attr('style', mask_pos);
+        $('#card .specular').attr('style', spec_pos)
         
     })
     $('#card').on('mouseout', function(e) {
@@ -350,6 +352,8 @@ $(async function () {
         this.style.setProperty('--rX', 0);
         this.style.setProperty('--bY', '80%');
         this.style.setProperty('--bX', '50%');
+        $('#card .mask').removeAttr('style');
+        $('#card .specular').removeAttr('style')
     })
 
     await loadSlim(tsParticles);

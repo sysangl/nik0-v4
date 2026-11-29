@@ -696,16 +696,16 @@ body::-webkit-scrollbar {
     repeating-radial-gradient(
         circle at 20% 40%,
             transparent 0%,
-            transparent 0.5%,
-            var(--ring-colour) 0.5%,
-            var(--ring-colour) 1%
+            transparent 1.5%,
+            var(--ring-colour) 1.5%,
+            var(--ring-colour) 2%
             ),
             repeating-radial-gradient(
                 circle at 70% 80%,
                 transparent 0%,
-                transparent 0.5%,
-                var(--ring-colour) 0.5%,
-            var(--ring-colour) 1%
+                transparent 1.5%,
+                var(--ring-colour) 1.5%,
+            var(--ring-colour) 2%
             ),
             rgb(24,24,24);
             align-self: center;
@@ -810,15 +810,19 @@ body::-webkit-scrollbar {
 }
 
 .specular {
-    background-attachment: fixed;
+    /* background-attachment: fixed; */
     mix-blend-mode: color-dodge;
+    background-size: 20vw;
+    opacity: 0.05;
+    transition: opacity 500ms 1000ms;
 }
 
 .mask {
     position: relative;
     mix-blend-mode: multiply;
-    background: url('../assets/judgement-holo.png');
-    background-size: 14vw 24vw;
+    background: url('../assets/repeating-pattern-1.jpg');
+    /* background-size: 14vw 24vw; */
+    background-size: cover;
     background-position: center;
 }
 
